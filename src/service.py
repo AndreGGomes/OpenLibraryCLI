@@ -60,3 +60,16 @@ def buscar_por_autor(autor: str, limite: int = 5, ordenacao: str = "") -> list:
     resposta.raise_for_status()
     return resposta.json().get("docs", [])
 
+
+def buscar_por_assunto(assunto: str, limite: int = 5) -> list:
+    
+    assunto_formatado = assunto.lower().strip().replace(" ", "_")
+    url = f"{URL_BASE}/subjects/{assunto_formatado}.json"
+    
+    parametros = {
+        "limit": limite,
+    }
+
+    resposta = requests.get(url, parametros)
+    resposta.raise_for_status()
+    return resposta.json().get("works", [])
