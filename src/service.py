@@ -60,6 +60,30 @@ def buscar_por_autor(autor: str, limite: int = 5, ordenacao: str = "") -> list:
     resposta.raise_for_status()
     return resposta.json().get("docs", [])
 
+"""
+@param titulo: titulo do livro a ser buscado
+@param autor: autor do livro a ser buscado
+@param limite: quantidade máxima de resultados
+@param ordenacao: tipo de ordenação
+@return: lista de livros que combinam o titulo E o autor
+"""
+def buscar_por_titulo_e_autor(titulo: str, autor: str, limite: int = 5, ordenacao: str = "") -> list:
+    url = f"{URL_BASE}/search.json"
+    
+    # Montamos os parâmetros combinando 'title' e 'author'
+    parametros = {
+        "title": titulo,
+        "author": autor,
+        "limit": limite
+    }
+    
+    if ordenacao != "":
+        parametros["sort"] = ordenacao
+
+    resposta = requests.get(url, parametros)
+    resposta.raise_for_status()
+    return resposta.json().get("docs", [])
+
 
 def buscar_por_assunto(assunto: str, limite: int = 5) -> list:
     
