@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# livros_lidos.txt
+
+./src/livros_lidos.txt
